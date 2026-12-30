@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static%}
+{% block specific_css %}
+     <link rel="stylesheet" href="{% static 'css/view_v1.css'%}">
+{% endblock %}
+{% block main %}
+<h1 class="shop-title"> My Shop</h1>
+<div class="product-list">
+    {% for prd in products%}
+         <div class="item">
+            <a href="{% url 'product_detail' prd.prdno%}">
+                {{prd.prdname}}</a>
+            {% if prd.image%}
+                <img src="{{prd.image.url}}" 
+                alt="{{prd.prdname}}"
+                style="width:100px !important;height:100px !important;object-fit:contain;">
+            {% endif%}
+            <p><strong>Name:</strong>{{prd.prdname}}</p>
+            <p><strong>Price:</strong>{{prd.price}}</p>
+              <p><strong>Category:</strong>
+                {% if prd.Catogery %}
+                    {{ prd.Catogery.catname }}
+                {% else %}
+                    No Category
+                {% endif %}
+            </p>
+            <p><strong>Quantity:</strong>{{prd.quantity}}</p>
+            
+            
+         </div>
+
+    {% endfor%}
+</div>
+{% endblock %}
+

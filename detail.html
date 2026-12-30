@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+
+{% block main %}
+
+<h1>Product Detail</h1>
+
+{% if prd.image %}
+    <img src="{{ prd.image.url }}"
+         alt="{{ prd.prdname }}"
+         width="200"
+         height="200"
+         style="object-fit:contain;">
+{% endif %}
+
+<h2>{{ prd.prdname }}</h2>
+
+<p>Price: {{ prd.price }}</p>
+<p>Quantity: {{ prd.quantity }}</p>
+
+{% if prd.Catogery %}
+    <p>Category: {{ prd.Catogery.catname }}</p>
+{% endif %}
+
+<form action="{% url 'add_to_cart' prd.prdno %}" method="post">
+    {% csrf_token %}
+    <button type="submit">Add to Cart</button>
+</form>
+
+{% endblock %}

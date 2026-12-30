@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+
+{% block main %}
+
+<h1>Checkout Bill</h1>
+
+{% if cart_items %}
+
+    {% for item in cart_items %}
+
+        <h3>{{ item.product.prdname }}</h3>
+        <p>Price: {{ item.product.price }}</p>
+        <p>Quantity: {{ item.quantity }}</p>
+        <p>Total: {{ item.total }}</p>
+        <hr>
+
+    {% endfor %}
+
+    <h2>Grand Total: {{ total }}</h2>
+
+    <h3>{{ message }}</h3>
+
+{% else %}
+
+    <h3>{{ message }}</h3>
+
+{% endif %}
+
+<a href="{% url 'home' %}">Continue Shopping</a>
+
+{% endblock %}
